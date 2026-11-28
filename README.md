@@ -1,4 +1,5 @@
-# jeSDR is coming soon! Visit www.jesdr.com for details
+# Thanks for visiting. This project is now retired.
+# A new software suite is available! Visit www.jesdr.com for details
 
 
 # A MESSAGE TO THE SBITX COMMUNITY
@@ -66,7 +67,5 @@ I also want to recognize Farhan - VU2ESE, for his initial coding efforts where t
 
 I want to see the sBitx and zBitx communities thrive. I want collaboration, innovation, and people benefiting from the work we've done. But I also expect basic respect, honesty, and recognition of the people who made those contributions possible.
 
-
 **Respect the work. Respect the developers. Give credit where credit is due.**
 
-Open source is a two-way street, and it's time we started treating it that way.
