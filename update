@@ -1,0 +1,14 @@
+#!/bin/sh -e
+# Note: the '-e' flag will make the script stop immediately upon error with 
+# the error reflected in the environment.  This makes it easier for users to
+# see which command caused the error.
+F=$@
+echo ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+date
+cd $HOME/sbitx
+git stash --include-untracked
+git pull
+
+echo "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+
+echo "This project has been retired and there are no further updates. Please visit jesdr.com for updates. You can now close this window."
