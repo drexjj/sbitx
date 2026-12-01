@@ -1,14 +1,135 @@
 #!/bin/sh -e
-# Note: the '-e' flag will make the script stop immediately upon error with 
+# Update script for the sBitx 64-bit project, which is retired.
+#
+# Note: the '-e' flag will make the script stop immediately upon error with
 # the error reflected in the environment.  This makes it easier for users to
 # see which command caused the error.
-F=$@
-echo ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-date
-cd $HOME/sbitx
-git stash --include-untracked
-git pull
+#
+# It still pulls this repository (so a later version of this script reaches
+# the radio), then:
+#   1. removes the files in ~/sbitx/src (the old source code);
+#   2. offers to replace sBitx with jeSDR (www.jesdr.com): it runs the jeSDR
+#      installer and, only if that succeeds, stops sBitx and removes its
+#      autostart and desktop/menu icons, so only jeSDR uses the radio.
+#      The ~/sbitx folder itself is left in place (its logbook is in data/).
+#
+# Everything runs from main() on the last line, so the whole file is read
+# before anything runs: a git pull that replaces this file can't confuse the
+# shell that is reading it.
 
-echo "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+SBITX="$HOME/sbitx"
+JESDR_INSTALL="${JESDR_INSTALL:-https://drexjj.github.io/jeSDR/install.sh}"
 
-echo "This project has been retired and there are no further updates. Please visit jesdr.com for updates. You can now close this window."
+# the sBitx program in a desktop file or an autostart line: .../sbitx/sbitx
+# or ./sbitx (not sbitx_icon.png, not the update script)
+SBITX_RE='/sbitx/sbitx([^_.A-Za-z0-9]|$)|(^|[^A-Za-z0-9_/])\./sbitx([^_.A-Za-z0-9]|$)'
+
+# ask "question": yes = 0. With no terminal to ask on, the answer is no.
+ask() {
+  printf '%s [y/N] ' "$1" 2>/dev/null >/dev/tty || return 1
+  read -r answer 2>/dev/null </dev/tty || return 1
+  case "$answer" in [yY]*) return 0 ;; *) return 1 ;; esac
+}
+
+pull() {
+  cd "$SBITX"
+  before=$(cksum < "$SBITX/update")
+  # keep local changes out of the way of the pull, as before, but not the
+  # removed src files: they are meant to stay removed
+  git stash push --include-untracked -- . ':(exclude)src' >/dev/null 2>&1 || git stash --include-untracked || true
+  if ! git pull; then
+    echo "Could not reach GitHub; carrying on with this version of the script."
+  fi
+  # a newer update script came down: run it instead (once)
+  if [ -z "$SBITX_UPDATE_AGAIN" ] && [ "$(cksum < "$SBITX/update")" != "$before" ]; then
+    echo "The update script itself changed; running the new one."
+    SBITX_UPDATE_AGAIN=1 exec sh -e "$SBITX/update" "$@"
+  fi
+}
+
+remove_src() {
+  if [ -d "$SBITX/src" ] && [ -n "$(ls -A "$SBITX/src" 2>/dev/null)" ]; then
+    rm -rf "$SBITX/src"/* "$SBITX/src"/.[!.]* 2>/dev/null || true
+    echo "Removed the sBitx source files in $SBITX/src."
+  fi
+}
+
+# stop sBitx and keep it from starting again: its autostart, desktop and menu
+# entries. Lines in session autostart files are commented out, not deleted
+# (a copy of each file is kept as <file>.sbitx-bak).
+disable_sbitx() {
+  if pgrep -x sbitx >/dev/null 2>&1; then
+    pkill -x sbitx || true
+    sleep 1
+    echo "  stopped the sBitx program"
+  fi
+  for f in "$HOME"/.config/autostart/*.desktop "$HOME"/Desktop/*.desktop \
+           "$HOME"/.local/share/applications/*.desktop; do
+    if [ -f "$f" ] && grep -Eq "$SBITX_RE" "$f"; then
+      rm -f "$f"
+      echo "  removed $f"
+    fi
+  done
+  for f in /usr/share/applications/*.desktop; do
+    if [ -f "$f" ] && grep -Eq "$SBITX_RE" "$f"; then
+      sudo rm -f "$f" && echo "  removed $f"
+    fi
+  done
+  for f in "$HOME/.config/lxsession/LXDE-pi/autostart" "$HOME/.config/lxsession/LXDE/autostart" \
+           "$HOME/.config/labwc/autostart" "$HOME/.config/wayfire.ini"; do
+    if [ -f "$f" ] && grep -Ev '^[[:space:]]*#' "$f" | grep -Eq "$SBITX_RE"; then
+      cp "$f" "$f.sbitx-bak"
+      # comment out the lines that start sBitx
+      awk -v re="$SBITX_RE" '!/^[[:space:]]*#/ && $0 ~ re { print "# (sBitx, replaced by jeSDR) " $0; next } { print }' \
+        "$f.sbitx-bak" > "$f"
+      echo "  turned off sBitx in $f"
+    fi
+  done
+}
+
+replace_with_jesdr() {
+  echo
+  echo "sBitx can be replaced with jeSDR, the new software for this radio (www.jesdr.com)."
+  echo "Your sBitx folder ($SBITX) and its logbook are kept."
+  if [ -x /opt/jeSDR/jesdr ]; then
+    echo "jeSDR is already installed."
+    if ask "Stop sBitx starting by itself and remove its icons, so only jeSDR uses the radio?"; then
+      disable_sbitx
+      echo "Done. Open jeSDR from the desktop or the menu."
+    fi
+    return 0
+  fi
+  if ! ask "Replace sBitx with jeSDR now?"; then
+    echo "To install jeSDR later, run this in a terminal:"
+    echo "  curl -fsSL $JESDR_INSTALL | sudo bash"
+    return 0
+  fi
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "curl is missing: run  sudo apt install curl  and then this update again."
+    return 1
+  fi
+  # only one program can use the radio's audio codec and GPIO
+  pkill -x sbitx 2>/dev/null || true
+  echo "Installing jeSDR (this takes a few minutes and needs the internet)..."
+  if ! curl -fsSL "$JESDR_INSTALL" | sudo bash; then
+    echo "The jeSDR installer did not finish. sBitx is left as it was; you can run this update again."
+    return 1
+  fi
+  echo "Removing sBitx's autostart and icons:"
+  disable_sbitx
+  echo "jeSDR is installed. Open it from the jeSDR desktop icon or the menu."
+  echo "The old sBitx folder ($SBITX) is still there, with its logbook in data/sbitx.db."
+}
+
+main() {
+  echo ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+  date
+  pull "$@"
+  remove_src
+  echo "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+  echo "This project has been retired and there are no further updates. Please visit jesdr.com for updates."
+  replace_with_jesdr || true
+  echo "You can now close this window."
+}
+
+main "$@"
