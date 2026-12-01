@@ -1,71 +1,86 @@
-# Thanks for visiting. This project is now retired.
-# A new software suite is available! Visit www.jesdr.com for details
+# PROJECT RETIRED — DEVELOPMENT HAS MOVED
 
+## Thank you for visiting. This project is now retired.
+
+**A new software suite is available!**
+
+Visit **[www.jeSDR.com](https://www.jesdr.com)** to learn more about the next generation of software for the sBitx transceiver.
+
+---
 
 # A MESSAGE TO THE SBITX COMMUNITY
 
-I've invested countless hours developing, improving, testing, and supporting software for the sBitx and zBitx platforms, much of which I've made freely available to the amateur radio community. I've done this because I believe in contributing to the community and helping the sBitx ecosystem grow.
+After about three years of development, improvements, testing, and maintenance, I have made the decision to retire this software project and move forward with an entirely new development effort.
 
-Unfortunately, some folks seem to have mistaken that generosity for permission to take other people's work, rebrand it, and present it as their own.
+The 64-bit project was built upon the original software foundation provided by HF Signals. Over the years, we introduced numerous improvements, new functionality, and substantial changes. However, despite those efforts, we remained constrained by the limitations of the original architecture.
 
-So let's make something clear.
+The underlying platform had become outdated, increasingly difficult to maintain, functionally limited, and simply no longer suitable for where I wanted to take the software. It was time to move on, leave those limitations behind, and build something better.
 
-**If you're using, modifying, or incorporating software derived from our work, you are expected to comply with the applicable licenses and attribution requirements.**
+There were also other, personal considerations behind this decision.
 
-Beyond the licensing obligations, there's also a basic expectation of professional courtesy: give credit where credit is due.
+## INTRODUCING jeSDR — THE NEXT CHAPTER
 
-I've contributed thousands of hours to the sBitx ecosystem, including software improvements, applications, toolbox utilities, hardware calibration, digital mode integrations, remote control functionality, and countless usability enhancements. All of this has been contributed freely for the benefit of the community.
+**Development of my sBitx software has moved to jeSDR, a new, independently developed software suite.**
 
-I'm not asking anyone to stop using my work. That's precisely why I've shared it. I encourage others to build upon it, improve it, and take it further.
+This new software suite will be offered **free of charge to the sBitx community**.
 
-**But open source does not mean the original developers should become invisible.**
+I remain committed to supporting the sBitx community and providing software that continues to improve the capabilities and experience of these transceivers.
 
-There is a fundamental difference between building upon someone else's contributions and removing their identity while presenting that work as your own.
+**Learn more about jeSDR:**
 
-Unfortunately, the continued lack of attribution and recognition has reached a point where I've had to reconsider the direction of this project.
+- Website: https://www.jesdr.com
+- GitHub: https://github.com/drexjj/jeSDR
 
-**As a result, further development of my sBitx software project has shifted to a new, closed-source development effort.** This new software will still be offered free of charge to the sBitx community. My decision to move away from open-source development is not about money; it's about protecting the time, effort, and intellectual contributions that go into this work.
 
-My existing zBitx repositories and software will remain online and accessible for now. I intend to continue developing zBitx separately, and its future direction will remain independent of this decision.
+## WHAT HAPPENS TO THIS REPOSITORY?
 
-## A Special Thank You to Our Volunteer Developers
+This repository is officially retired. No further feature development or routine maintenance is planned here.
 
-I also want to make sure that the people who genuinely made this project what it is receive the recognition they deserve.
+
+## A SPECIAL THANK YOU TO OUR VOLUNTEER DEVELOPERS
 
 This project was never a one-person effort. Along the way, a number of incredibly talented individuals volunteered their time, knowledge, testing, ideas, and expertise to help make the sBitx software better.
 
-To each of you, **thank you**. Your contributions, dedication, and willingness to help have meant more than you probably realize. Whether you contributed code, identified bugs, tested releases, offered technical guidance, or helped other community members, your efforts have made a lasting difference.
+To each of you, thank you. Whether you contributed code, identified bugs, tested releases, offered technical guidance, or helped other community members, your efforts made a lasting difference.
 
 I especially want to recognize:
 
-- Jon - W2JON
-- Alan - N1QM
-- Lee - W4WHL
-- Lars - OZ7BX
-- Jeff - KF7DYU
-- Mike - KB2ML
-- Shawn - K7IHZ
-- Jared - KJ5DTK
-- Chris - W0ANM
-- Gyula - HA3HZ
-- Pete - VK3PYE
-- Mike - WD0OM
-- Paul - G0KAO
-- Don - KK7OIM
-- Fabrizio - F4VUK
-- Bob - KD8CGH
-- Bob - W7PUA
-- Phil - KA9Q
-- Gerald - K5SDR
-- Evan - AC9TU
-- Steve - N3SB
+- Jon — W2JON
+- Alan — N1QM
+- Lee — W4WHL
+- Lars — OZ7BX
+- Jeff — KF7DYU
+- Mike — KB2ML
+- Shawn — K7IHZ
+- Jared — KJ5DTK
+- Chris — W0ANM
+- Gyula — HA3HZ
+- Pete — VK3PYE
+- Mike — WD0OM
+- Paul — G0KAO
+- Don — KK7OIM
+- Fabrizio — F4VUK
+- Bob — KD8CGH
+- Bob — W7PUA
+- Phil — KA9Q
+- Gerald — K5SDR
+- Evan — AC9TU
+- Steve — N3SB
 
-**You are appreciated, and your contributions will not be forgotten.** Thank you for being part of this journey and for giving your time and talent to something that benefits the entire amateur radio community.
+**You are appreciated, and your contributions will not be forgotten.**
 
-I also want to recognize Farhan - VU2ESE, for his initial coding efforts where this project is derived from. Thank you.
+I also want to recognize Farhan — VU2ESE — for his original coding efforts from which this project was derived. Thank you for laying the groundwork that made this journey possible.
 
+## MOVING FORWARD
 
-I want to see the sBitx and zBitx communities thrive. I want collaboration, innovation, and people benefiting from the work we've done. But I also expect basic respect, honesty, and recognition of the people who made those contributions possible.
+Every project eventually reaches a point where it is time to reassess its direction. For me, that time has come.
 
-**Respect the work. Respect the developers. Give credit where credit is due.**
+I am proud of what we accomplished with this project, the improvements we delivered, and the community that grew around it. I am equally excited about what comes next.
 
+Thank you to everyone who contributed, tested, provided feedback, supported development, and used this software over the years.
+
+**This project may be retired, but development is far from over.**
+
+### THE NEXT CHAPTER STARTS HERE.
+
+**[VISIT jeSDR.COM](https://www.jesdr.com)**
